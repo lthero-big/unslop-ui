@@ -1,152 +1,151 @@
 ---
 name: unslop-ui
-description: 编写、重构或评审网页和应用 UI 时使用，用来快速排查并消除常见的「AI 生成感」细节：彩色左边框、多余解释文案、弹窗套弹窗、拟人文案、装饰性统计卡、满屏状态徽章、布局跳动、整行不可点、机械堆叠的结账页、过度拟合的骨架屏。
+description: Use when writing, refactoring, or reviewing a web or app UI, to find and remove common details that make an interface look AI-generated: colored left borders, extra explanatory text, nested modals, cute copy, decorative stat cards, badges on every row, layout shift, rows that are not fully clickable, mechanically stacked checkout pages, and skeletons that try to match a complex layout.
 ---
 
-# 去掉界面的 AI 生成感
+# Unslop your UI
 
-AI 生成的界面往往不是某一处画错了，而是一堆「看起来像设计」的装饰叠在一起：彩色边框、解释性小字、徽章、欢迎语。这个 skill 把视频 *How to unslop your UI, part 1* 里的 10 条细节整理成可执行的规则。目标不是追求某一种风格，而是删掉那些不传达信息、却让界面显得像模板生成的东西。
+An AI-generated interface is rarely wrong in one place. It is a pile of decorations that look like design: colored borders, helper sentences, badges, welcome lines. This skill turns the 10 details from the video *How to unslop your UI, part 1* into rules you can apply. The goal is not one visual style. It is to remove things that carry no information and still make the screen look generated.
 
-适用于：从零写页面、改一版已有界面、交付前评审，以及让 Agent 按清单自查刚生成的 UI。
+Use it when starting a page, revising an existing screen, reviewing before delivery, or asking an agent to check a UI it just generated.
 
-## 1. 去掉彩色左边框（No colored left borders）
+## 1. No colored left borders
 
-**典型 AI 味：** 列表或卡片的每一项左侧都有一条粗的彩色竖边框，用蓝、黄、绿、橙、紫轮流装饰。例如「Today's orders」里每条订单左边一种颜色。
+**Before:** Every card or list item has a thick colored bar on the left, cycling through blue, yellow, green, orange, and purple. In "Today's orders", each order gets a different color.
 
-**改法：** 去掉彩色左边框，用正常留白区分条目；需要分隔时，用一根极细的浅色水平分隔线。
+**After:** Remove the colored left borders. Separate items with ordinary spacing, or with a very thin light horizontal divider when a line is needed.
 
-**实操要点：**
-- 颜色如果没有含义，就不要出现。左边框既不表示状态，也不表示分组，只是装饰。
-- 原作者补充：这条主要针对卡片或圆角元素上的彩色左边框。普通的行分隔线没有问题。
-- 反例：每张订单卡片左侧一条不同颜色的粗竖线。
-- 正例：条目之间只靠间距，或一条很淡的横线。
+**Notes:**
+- If a color has no meaning, it should not be there. The left bar marks neither status nor group.
+- The author later clarified that this is mainly about colored left borders on cards or rounded elements. Ordinary row dividers are fine.
+- Before: a thick vertical stripe of a different color on the left of each order card.
+- After: items separated only by space, or by a faint horizontal line.
 
-## 2. 删掉多余解释文案（Delete extra text）
+## 2. Delete extra text
 
-**典型 AI 味：** 标题、按钮和每个输入项下面都跟着一句小号说明。例如「Export transactions」表单里，Account、Dates、Format 各自带一句解释，提交按钮下面还有一句。
+**Before:** The title, the submit button, and every field have a small explanatory sentence underneath. In the "Export transactions" form, Account, Dates, and Format each have a helper line, and so does the button.
 
-**改法：** 删掉全部冗余说明，只保留必要的主标签和主操作按钮。
+**After:** Delete the redundant explanations. Keep the necessary labels and the primary action.
 
-**实操要点：**
-- 标签已经说清楚的事，不要再用一句话重复。
-- 只有用户真的可能填错、且后果需要提前知道时，才留一句说明。
-- 反例：`Account` 下面写「Choose the account you want to export」，`Format` 下面再解释 CSV。
-- 正例：只留 `Account`、`Dates`、`Format` 和 `Export transactions`。
+**Notes:**
+- Do not repeat in a sentence what the label already says.
+- Keep a note only when the user can realistically get it wrong and needs to know the consequence first.
+- Before: "Choose the account you would like to export transactions from." under Account.
+- After: only Account, Dates, Format, and Export transactions.
 
-## 3. 不要弹窗套弹窗（Never nest modals）
+## 3. Never nest modals
 
-**典型 AI 味：** 一个弹窗里再打开一个弹窗，再打开第三个，最后再弹出确认框。例如「New event」里打开「Add guests」，再打开「Create group」，再触发「Discard this group?」，四层叠在一起。
+**Before:** A modal opens another modal, which opens a third, which then opens a confirmation. "New event" opens "Add guests", which opens "Create group", which triggers "Discard this group?".
 
-**改法：** 拍平成单层。在最初的表单里直接完成这件事，例如用行内的多选输入框添加嘉宾。
+**After:** Flatten it to one layer. Do the side task inside the original form, for example with an inline multi-select for guests.
 
-**实操要点：**
-- 同一时刻屏幕上最多一个模态层。
-- 附属选择（选人、选分组）优先做成当前表单里的字段，而不是新开一层。
-- 反例：弹窗 → 弹窗 → 弹窗 → 确认框。
-- 正例：仍在「New event」里，用一个多选框把嘉宾加进去。
+**Notes:**
+- At most one modal layer on screen at a time.
+- A secondary choice, such as picking people or a group, belongs in the current form, not in a new layer.
+- Before: modal, then modal, then modal, then a confirmation.
+- After: still inside "New event", guests are added with one multi-select.
 
-## 4. 写直白文案（Write plain copy）
+## 4. Write plain copy
 
-**典型 AI 味：** 设置页或仪表盘使用过度拟人、抖机灵的文案。标题写成「Your files, finally free」，列表项写成「Room to breathe」「Sleep well tonight」「Better together, not apart」「Goodbye, clutter!」。
+**Before:** Settings or a dashboard uses overly personified, jokey copy. The title is "Your files, finally free". The rows are "Room to breathe", "Sleep well tonight", "Better together, not apart", and "Goodbye, clutter!".
 
-**改法：** 改回直白、通用的功能名词。
+**After:** Use plain, standard names for the features.
 
-**实操要点：**
-- 导航和设置项的职责是让人找到功能，不是讲段子。
-- 反例 → 正例：
-  - 「Your files, finally free」→「Files」
-  - 「Room to breathe」→「Storage」
-  - 「Sleep well tonight」→「Backups」
-  - 「Better together, not apart」→「Shared folders」
-  - 「Goodbye, clutter!」→「Deleted files」
+**Notes:**
+- Navigation and settings exist so people can find a feature, not to tell a joke.
+- Before → after:
+  - "Your files, finally free" → "Files"
+  - "Room to breathe" → "Storage"
+  - "Sleep well tonight" → "Backups"
+  - "Better together, not apart" → "Shared folders"
+  - "Goodbye, clutter!" → "Deleted files"
 
-## 5. 审完再多删一轮（Critique it, then delete more）
+## 5. Critique it, then delete more
 
-**典型 AI 味：** 页面顶部先放寒暄和装饰性统计。例如「Bookings」页顶部是「Welcome back, Sam...」，下面三张占掉半屏的统计卡片（Bookings、Occupancy、Rating），真正的订单列表被压到下半屏。
+**Before:** The top of the page is a greeting and decorative stats. On "Bookings", "Welcome back, Sam..." sits above three stat cards (Bookings, Occupancy, Rating) that take half the screen, and the real list is pushed down.
 
-**改法：** 删掉欢迎语和装饰性统计卡片，直接从标签页导航和列表开始。
+**After:** Remove the welcome line and the decorative stat cards. Start with the tab navigation and the list.
 
-**实操要点：**
-- 第一版做完后，再问一轮：这块如果不在，用户会少知道什么？答案是「不会」就删。
-- 欢迎语几乎从不帮助完成当前任务。
-- 统计卡片只有在用户来这一页就是为了看这些数字时才保留。
-- 反例：欢迎语 + 三张大统计卡 + 被挤下去的列表。
-- 正例：标签页 + 订单列表，纵向空间留给数据。
+**Notes:**
+- After the first pass, ask again: if this block were gone, what would the user no longer know? If the answer is nothing, delete it.
+- A welcome line almost never helps the current task.
+- Keep stat cards only when the user came to this page to read those numbers.
+- Before: greeting + three large stat cards + a list pushed below the fold.
+- After: tabs + the booking list, with the vertical space left for the data.
 
-## 6. 徽章只留给异常状态（Badges are for exceptions）
+## 6. Badges are for exceptions
 
-**典型 AI 味：** 列表每一行都挂着带底色的彩色状态徽章，包括正常状态。例如物流列表里绿色「Delivered」、蓝色「On time」。
+**Before:** Every row in a list carries a colored status badge, including normal states. A freight list shows green "Delivered" and blue "On time" on ordinary rows.
 
-**改法：** 正常、符合预期的状态改用纯文本，或干脆不标。只有异常状态保留彩色徽章，用来警示。
+**After:** Normal, expected states become plain text, or are left unmarked. Only an exception keeps a colored badge, so it can warn.
 
-**实操要点：**
-- 徽章的作用是打断浏览、指出需要注意的那一行。每行都有徽章，就没有一行被指出。
-- 反例：Delivered、On time 都做成彩色底徽章。
-- 正例：Delivered、On time 用普通文字；只有红色「Delayed」保留徽章。
+**Notes:**
+- A badge interrupts scanning and points at the row that needs attention. If every row has one, none of them is pointed at.
+- Before: Delivered and On time are both colored badges.
+- After: Delivered and On time are plain text. Only the red "Delayed" keeps a badge.
 
-## 7. 不要出现布局跳动（No layout shift）
+## 7. No layout shift
 
-**典型 AI 味：** 交互展开时，把下面的主按钮和辅助说明生硬地往下顶。例如酒店预订卡片展开日期选择器时，「Book room」按钮和「Free cancellation until Feb 4」一起下移。
+**Before:** Expanding a control pushes the primary button and the helper text below it. On a hotel booking card, opening the date area shoves "Book room" and "Free cancellation until Feb 4" downward.
 
-**改法：** 调整排布，把辅助说明移到主按钮上方，并让主按钮固定在容器底部，交互时位置不变。
+**After:** Move the helper text above "Book room", and keep the primary button fixed at the bottom of the card so it does not move during the interaction.
 
-**实操要点：**
-- 用户正要点的按钮，不能在他操作的过程中移动。
-- 展开的内容如果必须占空间，让它占用按钮上方的区域，而不是推动按钮。
-- 反例：打开日期选择器后，「Book room」被顶到更下面。
-- 正例：说明文字在按钮上方，按钮钉在卡片底部，展开前后位置一致。
+**Notes:**
+- A button the user is about to press must not move while they are interacting.
+- If expanded content needs space, let it use the area above the button instead of pushing the button.
+- Before: after the date area opens, "Book room" sits lower than before.
+- After: the note is above the button, and the button stays at the bottom of the card.
 
-## 8. 让整行都能点击（Make the full row clickable）
+## 8. Make the full row clickable
 
-**典型 AI 味：** 列表每行右侧单独放一个小按钮，必须精确点中它才能进入。例如患者列表每行右侧一个「View」。
+**Before:** Each row ends with its own small "View" button, and only that button performs the action. A patients list puts "View" at the right of every row.
 
-**改法：** 去掉独立的「View」按钮，行尾改成轻量的右箭头（`>`）。悬停时整行出现浅灰高亮，整行都是点击热区。
+**After:** Remove the separate "View" button. End the row with a light chevron (`>`). Hovering highlights the whole row in light gray, and the whole row is the hit target.
 
-**实操要点：**
-- 一行只有一个去处时，不要再放一个只负责「进入」的按钮。
-- 箭头表示「可以进入」，不需要再写 View。
-- 反例：行尾一个小小的 View 按钮，点行的其他位置没有反应。
-- 正例：行尾 `>`，悬停整行变浅灰，点行内任意位置都能进入。
+**Notes:**
+- If a row has one destination, do not add a button whose only job is to open it.
+- The chevron already means "this opens". It does not need the word View.
+- Before: a small View button at the end of the row; clicking the rest of the row does nothing.
+- After: a chevron at the end, a light gray hover across the row, and a click anywhere on the row opens it.
 
-## 9. 研究真实应用（Study real apps）
+## 9. Study real apps
 
-**典型 AI 味：** 结账页按生成顺序从上到下堆：顶部放「Total」，中间堆表单字段，底部放「Place order」。
+**Before:** A checkout page is stacked in the order it was generated: "Total" at the top, form fields in the middle, "Place order" at the bottom.
 
-**改法：** 参考成熟移动应用的结账布局。表单字段清楚分组，把「Total」和「Place order」放进底部固定栏（sticky bottom bar）。
+**After:** Follow the checkout layout of mature mobile apps. Group the fields clearly, and put "Total" and "Place order" together in a sticky bottom bar.
 
-**实操要点：**
-- 不要按「先想到什么就放什么」排列。先看同类成熟产品把金额和主操作放在哪里。
-- 金额和提交按钮应该在填写过程中一直可见，而不是一个在顶、一个在底。
-- 反例：Total 在页面顶部，表单在中间，Place order 在最底下。
-- 正例：字段分组排列，底部吸底栏同时放 Total 和 Place order。
+**Notes:**
+- Do not place things in the order they came to mind. Look at where similar products put the amount and the primary action.
+- The amount and the submit button should stay visible while the form is being filled, not sit one at the top and one at the bottom.
+- Before: Total at the top, fields in the middle, Place order at the very bottom.
+- After: grouped fields, with Total and Place order together in a bottom bar.
 
-## 10. 只用一种通用骨架屏（Use one skeleton）
+## 10. Use one skeleton
 
-**典型 AI 味：** 加载态画成 2×2 的四个大矩形，试图精确拟合后面的复杂布局。
+**Before:** The loading state is four large rectangles in a 2×2 grid, trying to match a complex layout.
 
-**改法：** 换成一套统一、简洁的横向灰色条形骨架。加载完成后平滑过渡到真实内容。
+**After:** Use one simple, consistent skeleton of horizontal gray bars. When loading finishes, transition smoothly to the real content.
 
-**实操要点：**
-- 骨架屏只需要告诉用户「内容正在来」，不需要预演最终版式。
-- 多套各不相同的大色块，加载结束时反而更容易显得跳。
-- 反例：四个大方块拼成的加载占位。
-- 正例：几条横向灰条，内容就绪后平滑换成真实界面。
+**Notes:**
+- A skeleton only needs to say that content is on the way. It does not need to rehearse the final layout.
+- Several different large blocks make the end of loading feel more jumpy.
+- Before: a loading placeholder made of four large blocks.
+- After: a few horizontal gray bars, then a smooth change to the real screen.
 
-## 交付前自检
+## Checklist before delivery
 
-- [ ] 卡片或圆角元素上还有没有彩色左边框？条目是否只靠留白或细横线区分？
-- [ ] 标题、字段和按钮下面，还有没有重复标签含义的解释小字？
-- [ ] 有没有弹窗套弹窗？附属选择是否已经放回当前这一层？
-- [ ] 导航和设置项是不是直白的功能名词，而不是拟人、抖机灵的句子？
-- [ ] 欢迎语和装饰性统计卡删掉之后，真正的内容是否更靠前？
-- [ ] 正常状态是否不再使用彩色徽章？徽章是否只留给异常？
-- [ ] 展开日期选择等交互时，主按钮会不会被顶走？
-- [ ] 列表行是否整行可点，而不是只能点一个小小的 View？
-- [ ] 结账或提交类页面，金额和主操作是否按成熟应用的方式放在一起、保持可见？
-- [ ] 加载态是否只用一套简单的横向骨架，而不是拟合布局的大色块？
+- [ ] Are colored left borders gone from cards and rounded elements? Are items separated by spacing or a thin horizontal line?
+- [ ] Is there any helper text under a title, field, or button that only repeats the label?
+- [ ] Are any modals nested? Has a secondary choice been moved back into the current layer?
+- [ ] Are navigation and settings labels plain feature names, rather than personified or jokey phrases?
+- [ ] After removing the welcome line and decorative stat cards, does the real content start sooner?
+- [ ] Are normal states free of colored badges? Are badges kept only for exceptions?
+- [ ] Does a primary button stay put when a date picker or similar control expands?
+- [ ] Is the whole list row clickable, instead of only a small View button?
+- [ ] On a checkout or submit page, are the amount and the primary action kept together and visible, the way mature apps do it?
+- [ ] Does the loading state use one simple horizontal skeleton, rather than large blocks that mimic the layout?
 
-## 来源
+## Source
 
-- 原视频与帖子：gokhan（[@gkurttech](https://x.com/gkurttech)），[How to unslop your UI, part 1](https://x.com/gkurttech/status/2136014514784989589)
-- 推荐帖：Una（[@Una](https://x.com/Una)），[Solid suggestions here](https://x.com/Una/status/2136208344377434403)
-- 关于彩色左边框的补充来自原作者在该帖下的回复：主要针对卡片或圆角元素上的左边框，普通行分隔线没问题。
+- Original video and post: gokhan ([@gkurttech](https://x.com/gkurttech)), [How to unslop your UI, part 1](https://x.com/gkurttech/status/2136014514784989589)
+- The note on colored left borders comes from the author's reply under that post: it mainly concerns left borders on cards or rounded elements; ordinary row dividers are fine.
