@@ -95,4 +95,4 @@ cp ~/.claude/skills/unslop-ui/SKILL.zh.md ~/.claude/skills/unslop-ui/SKILL.md
 
 ## License
 
-MIT-NC（MIT Non-Commercial），见 [LICENSE](./LICENSE)。非商业用途可以使用、复制、修改和分发；商业用途需事先获得版权方书面许可。
+MIT-NC，即 MIT + NO CLAUDE License（MITNC-1.0），见 [LICENSE](./LICENSE)。除 Anthropic, PBC 及其关联方、代表其行事的人员和由其运营的系统外，其他人按 MIT 式条款使用、复制、修改、分发和销售。原文见 [the-shop/mitnc](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。
